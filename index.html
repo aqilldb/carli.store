@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasCarli - Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827;
+            color: #f3f4f6;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #5b21b6 0%, #4338ca 100%);
+        }
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            background: linear-gradient(145deg, #1f2937 0%, #111827 100%);
+            border: 1px solid #374151;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) rotateX(3deg) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .buy-button {
+            background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+        }
+        .buy-button:active {
+            transform: translateY(0);
+        }
+        .buy-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        .buy-button:hover::after {
+            left: 100%;
+        }
+        .payment-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #1f2937 0%, #111827 100%);
+            border: 1px solid #374151;
+        }
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .payment-number {
+            position: relative;
+            padding-right: 2.5rem;
+        }
+        .copy-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .payment-number-container:hover .copy-btn {
+            opacity: 1;
+        }
+        .tooltip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4b5563;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .copy-btn:hover .tooltip {
+            opacity: 1;
+        }
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover .feature-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <div class="min-h-screen flex flex-col overflow-x-hidden">
+        <!-- Header -->
+        <header class="gradient-bg text-white py-12">
+            <div class="container mx-auto px-4 flex justify-between items-center">
+                <div class="animate__animated animate__fadeInLeft">
+                    <h1 class="text-4xl font-bold tracking-tight">MasCarli</h1>
+                    <p class="text-xl opacity-90 mt-2">Store</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 py-12">
+            <!-- Product Section -->
+            <section class="max-w-4xl mx-auto fade-in" style="animation-delay: 0.2s">
+                <div class="product-card rounded-2xl shadow-xl overflow-hidden">
+                    <!-- Product Image -->
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://files.catbox.moe/x531zq.jpg" alt="SCRIPT JASHER NEW" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <span class="bg-violet-600 text-white text-sm font-semibold px-3 py-1 rounded-full inline-flex items-center">
+                                <i class="fas fa-bolt mr-1"></i> VERSI TERBARU
+                            </span>
+                            <h2 class="text-4xl font-bold text-white mt-3">SCRIPT JASHER NEW</h2>
+                            <p class="text-violet-200 mt-1">Versi paling terbaik saat ini</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="p-8">
+                        <!-- Features List -->
+                        <ul class="space-y-5 mb-8">
+                            <li class="feature-item flex items-start">
+                                <div class="flex-shrink-0 bg-violet-900/50 p-2 rounded-lg mr-4 mt-0.5 feature-icon">
+                                    <i class="fas fa-infinity text-violet-400 text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-100">PANEL UNLIMITED</h3>
+                                    <p class="text-gray-400 text-sm mt-1">Akses penuh tanpa batasan, sumber daya tak terbatas untuk performa maksimal.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item flex items-start">
+                                <div class="flex-shrink-0 bg-violet-900/50 p-2 rounded-lg mr-4 mt-0.5 feature-icon">
+                                    <i class="fas fa-user-shield text-violet-400 text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-100">RESSELER PANEL PRIVATE</h3>
+                                    <p class="text-gray-400 text-sm mt-1">Fitur eksklusif untuk reseller dengan akses private dan hak istimewa khusus.</p>
+                                </div>
+                            </li>
+                            <li class="feature-item flex items-start">
+                                <div class="flex-shrink-0 bg-violet-900/50 p-2 rounded-lg mr-4 mt-0.5 feature-icon">
+                                    <i class="fas fa-code text-violet-400 text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-100">SELES UBOT PREMIUM</h3>
+                                    <p class="text-gray-400 text-sm mt-1">Script terbaik dan serbaguna dengan fitur canggih untuk penggunaan.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <!-- Buy Button -->
+                        <div class="text-center mt-10">
+                            <a href="https://t.me/rennaishere" class="inline-block buy-button text-white font-bold rounded-full px-10 py-4 text-lg pulse animate__animated animate__pulse animate__infinite">
+                                <i class="fas fa-shopping-cart mr-2"></i> BELI SEKARANG
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Section -->
+            <section class="max-w-4xl mx-auto mt-16 fade-in" style="animation-delay: 0.4s">
+                <div class="bg-gray-800 rounded-2xl shadow-lg overflow-hidden border border-gray-700">
+                    <div class="p-8">
+                        <h2 class="text-2xl font-bold text-gray-100 mb-6 flex items-center">
+                            <i class="fas fa-credit-card text-violet-500 mr-3"></i>
+                            Metode Pembayaran
+                        </h2>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Dana Payment -->
+                            <div class="payment-card p-6 rounded-xl border border-gray-700">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-900/50 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-wallet text-blue-400 text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-100">Dana</h3>
+                                        <p class="text-gray-400 text-sm">Transfer instan</p>
+                                    </div>
+                                </div>
+                                <div class="relative payment-number-container">
+                                    <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 payment-number font-mono text-lg text-center text-gray-100">
+                                        085657179231
+                                    </div>
+                                    <div class="copy-btn" onclick="copyToClipboard('085657179231', 'dana')">
+                                        <i class="far fa-copy text-gray-400 hover:text-violet-400"></i>
+                                        <span class="tooltip">Salin Nomor</span>
+                                    </div>
+                                </div>
+                                <div id="dana-copy-message" class="text-center text-green-400 text-sm mt-2 h-5"></div>
+                            </div>
+                            
+                            <!-- Gopay Payment -->
+                            <div class="payment-card p-6 rounded-xl border border-gray-700">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-green-900/50 p-3 rounded-lg mr-4">
+                                        <i class="fab fa-google-pay text-green-400 text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-100">Gopay</h3>
+                                        <p class="text-gray-400 text-sm">Pembayaran dompet digital</p>
+                                    </div>
+                                </div>
+                                <div class="relative payment-number-container">
+                                    <div class="bg-gray-700 p-4 rounded-lg border border-gray-600 payment-number font-mono text-lg text-center text-gray-100">
+                                        081274286194
+                                    </div>
+                                    <div class="copy-btn" onclick="copyToClipboard('081274286194', 'gopay')">
+                                        <i class="far fa-copy text-gray-400 hover:text-violet-400"></i>
+                                        <span class="tooltip">Salin Nomor</span>
+                                    </div>
+                                </div>
+                                <div id="gopay-copy-message" class="text-center text-green-400 text-sm mt-2 h-5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 fade-in" style="animation-delay: 0.6s">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold">MasCarli</h3>
+                        <p class="text-gray-400 mt-1">Price List</p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://t.me/MasCarli" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+                    <p>Website dibuat oleh <a href="https://t.me/MasCarli" class="text-violet-400 hover:text-violet-300 transition-colors">@MasCarli</a></p>
+                    <p class="text-sm mt-2">© 2025 MasCarli. Hak cipta dilindungi.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Copy to clipboard function
+        function copyToClipboard(text, type) {
+            navigator.clipboard.writeText(text).then(() => {
+                const messageElement = document.getElementById(`${type}-copy-message`);
+                messageElement.textContent = 'Nomor berhasil disalin!';
+                messageElement.classList.add('animate__animated', 'animate__fadeIn');
+                
+                setTimeout(() => {
+                    messageElement.classList.remove('animate__fadeIn');
+                    messageElement.classList.add('animate__fadeOut');
+                    setTimeout(() => {
+                        messageElement.textContent = '';
+                        messageElement.classList.remove('animate__fadeOut');
+                    }, 500);
+                }, 2000);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scroll animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.animation = `fadeIn 0.8s ease forwards ${index * 0.1}s`;
+                }, 100);
+            });
+            
+            // Add hover effect to payment cards
+            const paymentCards = document.querySelectorAll('.payment-card');
+            paymentCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-5px)';
+                    card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                    card.style.boxShadow = '';
+                });
+            });
+
+            // Show copy buttons on mobile touch
+            const paymentContainers = document.querySelectorAll('.payment-number-container');
+            paymentContainers.forEach(container => {
+                container.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) {
+                        const copyBtn = container.querySelector('.copy-btn');
+                        copyBtn.style.opacity = '1';
+                        setTimeout(() => {
+                            copyBtn.style.opacity = '0';
+                        }, 2000);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>l>
